@@ -1,6 +1,7 @@
 #include "misc.hpp"
 #include "ui/config.hpp"
 #include "sdk/entity.hpp"
+#include "sdk/entity_system.hpp"
 #include "sdk/interfaces.hpp"
 #include "core/log.hpp"
 

@@ -2,6 +2,7 @@
 #include "ui/config.hpp"
 #include "sdk/entity.hpp"
 #include "sdk/entity_system.hpp"
+#include "sdk/interfaces.hpp"
 #include "sdk/view.hpp"
 #include "sdk/offsets.hpp"
 #include "imgui.h"

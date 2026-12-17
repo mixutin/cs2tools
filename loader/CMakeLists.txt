@@ -1,9 +1,10 @@
-add_executable(loader WIN32
+add_executable(loader
   main.cpp
   manual_map.cpp
   thread_spoof.cpp
   process.cpp
 )
+set_target_properties(loader PROPERTIES WIN32_EXECUTABLE OFF)
 target_include_directories(loader PRIVATE ..)
 target_link_libraries(loader PRIVATE ntdll psapi)
 target_compile_definitions(loader PRIVATE
