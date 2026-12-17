@@ -28,6 +28,9 @@ add_library(cs2tools_core SHARED
   ../ui/menu.cpp
   ../features/esp.cpp
   ../features/aim.cpp
+  ../features/visuals.cpp
+  ../features/misc.cpp
+  ../features/trigger.cpp
   ${IMGUI_SOURCES}
 )
 

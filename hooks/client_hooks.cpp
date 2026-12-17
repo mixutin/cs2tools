@@ -3,6 +3,9 @@
 #include "sdk/interfaces.hpp"
 #include "core/log.hpp"
 #include "features/aim.hpp"
+#include "features/misc.hpp"
+#include "features/trigger.hpp"
+#include "features/visuals.hpp"
 #include <atomic>
 #include <cstdio>
 
@@ -26,6 +29,8 @@ std::atomic<uint64_t> g_fsn_tick{0};
 bool __fastcall hk_create_move(void* self, int slot, bool active) {
     const bool ret = g_orig_cm(self, slot, active);
     features::aim::on_create_move();
+    features::misc::on_create_move();
+    features::trigger::on_create_move();
     g_cm_tick.fetch_add(1, std::memory_order_acq_rel);
     return ret;
 }
@@ -33,6 +38,8 @@ bool __fastcall hk_create_move(void* self, int slot, bool active) {
 void __fastcall hk_frame_stage_notify(void* self, int stage) {
     g_orig_fsn(self, stage);
     features::aim::on_frame_stage(stage);
+    features::misc::on_frame_stage(stage);
+    features::visuals::on_frame_stage(stage);
     g_fsn_tick.fetch_add(1, std::memory_order_acq_rel);
 }
 

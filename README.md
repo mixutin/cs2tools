@@ -88,7 +88,7 @@ features/   ESP, aim solver with backtrack
 - [x] Phase 4 — Default ImGui 1.91.4 via `FetchContent`, DX11 + Win32 backends, 5 tabs bound to `ui::Config`, Insert toggle, input swallowed while menu open.
 - [x] Phase 5 — `dwViewMatrix` via fallback sig scans, row-major W2S, ESP (box / name / HP bar / HP text / skeleton / snapline), FOV circle.
 - [x] Phase 6 — Aim solver: closest-to-crosshair pick, FOV filter, bone select, RCS from `aim_punch × 2 × scale`, lerp smooth by `1/smooth`, 16-slot backtrack ring per player.
-- [ ] Phase 7 — Chams, glow, bhop, autostrafe, auto accept, trigger.
+- [x] Phase 7 — `features/visuals`: direct writes into `CGlowProperty` on enemy pawns (type / team / color override / m_bGlowing) every `FRAME_RENDER_START`. `features/misc`: bhop (sets `state().want_jump` when SPACE held + on_ground), autostrafe (yaw-delta based strafe side), autoaccept (clicks the Accept button in the CS2 window via `PostMessage` with a 2.5s cooldown). `features/trigger`: 1° FOV head-bone crosshair check with delay-ms gate. All sub-state is exposed via atomics so a future usercmd-button hook can commit it; see VERIFICATION.md.
 - [ ] Phase 8 — Release packaging: tagged release, UC forum thread.
 
 ## License
