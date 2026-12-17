@@ -7,6 +7,7 @@
 #include "sdk/offsets.hpp"
 #include "sdk/entity_system.hpp"
 #include "sdk/view.hpp"
+#include "sdk/usercmd.hpp"
 #include "hooks/hook_manager.hpp"
 #include <atomic>
 #include <chrono>
@@ -75,6 +76,10 @@ DWORD WINAPI entry(LPVOID module_base) {
 
     if (!sdk::init_view()) {
         log::ring().push("view matrix not resolved, ESP disabled");
+    }
+
+    if (!sdk::usercmd::init()) {
+        log::ring().push("CCSGOInput singleton not resolved, button write disabled");
     }
 
     if (!hooks::init_all()) {

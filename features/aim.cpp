@@ -4,6 +4,7 @@
 #include "sdk/entity_system.hpp"
 #include "sdk/offsets.hpp"
 #include "sdk/interfaces.hpp"
+#include "sdk/usercmd.hpp"
 #include "core/log.hpp"
 
 #include <windows.h>
@@ -109,9 +110,13 @@ bool is_key_held(int vk) {
 
 void write_view_angles(sdk::CCSPlayerPawn* pawn, const sdk::QAngle& ang) {
     const int32_t off = sdk::offs().pawn.view_angles;
-    if (off <= 0 || !pawn) return;
-    auto* dst = reinterpret_cast<sdk::QAngle*>(reinterpret_cast<uint8_t*>(pawn) + off);
-    *dst = ang;
+    if (off > 0 && pawn) {
+        auto* dst = reinterpret_cast<sdk::QAngle*>(reinterpret_cast<uint8_t*>(pawn) + off);
+        *dst = ang;
+    }
+    if (auto* uv = sdk::usercmd::view_angles()) {
+        *uv = ang;
+    }
 }
 
 struct Target {

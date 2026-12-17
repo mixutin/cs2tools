@@ -20,10 +20,12 @@ add_library(cs2tools_core SHARED
   ../sdk/offsets.cpp
   ../sdk/entity_system.cpp
   ../sdk/view.cpp
+  ../sdk/usercmd.cpp
   ../hooks/hook_manager.cpp
   ../hooks/dx11.cpp
   ../hooks/wndproc.cpp
   ../hooks/client_hooks.cpp
+  ../hooks/usercmd_commit.cpp
   ../ui/config.cpp
   ../ui/menu.cpp
   ../features/esp.cpp

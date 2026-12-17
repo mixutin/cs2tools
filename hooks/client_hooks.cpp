@@ -6,6 +6,7 @@
 #include "features/misc.hpp"
 #include "features/trigger.hpp"
 #include "features/visuals.hpp"
+#include "hooks/usercmd_commit.hpp"
 #include <atomic>
 #include <cstdio>
 
@@ -31,6 +32,7 @@ bool __fastcall hk_create_move(void* self, int slot, bool active) {
     features::aim::on_create_move();
     features::misc::on_create_move();
     features::trigger::on_create_move();
+    hooks::usercmd_commit::on_create_move();
     g_cm_tick.fetch_add(1, std::memory_order_acq_rel);
     return ret;
 }
